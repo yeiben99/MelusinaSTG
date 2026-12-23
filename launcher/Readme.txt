@@ -33,15 +33,16 @@ recorded in build.log. Keep your original XDF files for future rebuilds.
 A rebuild keeps your preferences and rankings and leaves a backup of
 the previous installation in the same folder.
 
-The optional Big Band soundtrack is separate. If you have the prepared
-album, put its album.txt and MP3 files in PC\Music\Big Band under the
-installation directory before opening the game.
+The launcher includes all 21 Big Band arrangements. Open it once to add
+the album to an existing installation. No rebuild or music download is
+needed. Press LB / RB or Q / E on the title screen to change soundtracks.
+You can also select Big Band in the pause menu under Audio.
 
 Credits
 
 Naious, its logo and the opening artwork are from the 1990 X68000 game
 by EXACT. MelusinaSTG is an independent project. The launcher includes
-the title artwork and localization material. The XDF disks, system ROM
-and soundtrack recordings are not included.
+the title artwork, localization material and Big Band soundtrack.
+The XDF disks and system ROM are not included.
 
 See Licenses for the third-party software and typeface notices.

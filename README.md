@@ -101,7 +101,9 @@ The recompiled EMDEX music driver uses the disk data for real-time YM2151 FM syn
 | **Headphones** | Front headphone output |
 | **Direct** | Chip mix without the analog output filters |
 
-**Big Band** is an optional MP3 soundtrack. The album is separate from the download. If you have the prepared album, place `album.txt` and its MP3s under `PC\Music\Big Band` in the installation folder. With the album installed, use **LB / RB** or **Q / E** at the title screen, or change Soundtrack in Audio. Big Band uses music and effects levels and disables the X68000 output profiles. Music 19 and any missing cues use the original sound.
+**Big Band** comes built into the Windows launcher. All 21 arrangements install automatically, including on an existing installation. If you installed a copy without music, close the game and run the current launcher once. Your settings, rankings and replays stay in place. No rebuild or separate soundtrack download is needed.
+
+Switch between **X68000** and **Big Band** with **LB / RB** or **Q / E** at the title screen, or change Soundtrack in **Pause → Audio**. Big Band has separate music and effects levels and disables the X68000 output profiles. Stage, boss and briefing music loops. The opening, ending and jingles play once. Music 19 uses the original sound.
 
 ## Extras and preservation
 
@@ -150,7 +152,7 @@ The in-game translations cover menus, mission briefings, Extras, the opening and
 
 The launcher translates the original 68000 modules into Windows x64 assembly with [compile68.py](compile68.py). The C++ runtime implements the processor operations, video layers, input and sound hardware. The build also extracts stage terrain and prepares the seven boss encounters from the supplied disks.
 
-To build the launcher on Windows, install a .NET SDK, .NET Framework 4.8, Python 3 and MSYS2 UCRT64 with GCC 15 or later, SDL2, libpng and zlib. Set `MINGW_BIN` to your UCRT64 bin directory and put it first in your PATH. Run from the repository root in PowerShell.
+To build the launcher on Windows, install a .NET SDK, .NET Framework 4.8, Python 3 and MSYS2 UCRT64 with GCC 15 or later, SDL2, libpng and zlib. Set `MINGW_BIN` to your UCRT64 bin directory and put it first in your PATH. The soundtrack is distributed in the Windows release. The build looks for the prepared album under `%LOCALAPPDATA%\MelusinaSTG\PC\Music\Big Band` by default. To use an existing prepared copy elsewhere, set `MELUSINA_ALBUM` to the directory containing `album.txt` and the 21 MP3 files. Run from the repository root in PowerShell.
 
 ```powershell
 .\launcher\make.ps1

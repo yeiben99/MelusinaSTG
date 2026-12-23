@@ -3,6 +3,8 @@ Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
     python -B launcher/package.py
     if ($LASTEXITCODE) {throw 'Could not package the source files.'}
+    python -B launcher/soundtrack.py
+    if ($LASTEXITCODE) {throw 'Could not package Big Band.'}
     $work = 'build/setup'
     (Get-FileHash "$work/source.zip").Hash | Set-Content -Encoding ascii "$work/revision.txt"
     $sdk = (dotnet --list-sdks | Select-Object -Last 1)
@@ -14,7 +16,7 @@ try {
     $sources = 'launcher/Builder.cs','launcher/Artwork.cs'
     $name = 'MelusinaSTG'
     $sources += 'launcher/Launcher.cs','launcher/Theme.cs','launcher/Text.cs'
-    dotnet $csc /nologo /nostdlib /deterministic+ /debug- /platform:x64 /target:winexe /optimize+ /utf8output /win32icon:art/Naious.ico "/out:$work/$name.exe" @refs "/resource:$work/source.zip,source.zip" "/resource:$work/revision.txt,revision.txt" /resource:launcher/Naious.png,Naious.png /resource:launcher/Melusina.png,Melusina.png /resource:disks.txt,disks.txt /resource:launcher/tools.lock,tools.lock @sources
+    dotnet $csc /nologo /nostdlib /deterministic+ /debug- /platform:x64 /target:winexe /optimize+ /utf8output /win32icon:art/Naious.ico "/out:$work/$name.exe" @refs "/resource:$work/source.zip,source.zip" "/resource:$work/BigBand.zip,BigBand.zip" "/resource:$work/BigBand.lock,BigBand.lock" "/resource:$work/revision.txt,revision.txt" /resource:launcher/Naious.png,Naious.png /resource:launcher/Melusina.png,Melusina.png /resource:disks.txt,disks.txt /resource:launcher/tools.lock,tools.lock @sources
     if ($LASTEXITCODE) {throw 'Launcher build failed.'}
 } finally {
     Pop-Location

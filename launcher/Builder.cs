@@ -146,6 +146,34 @@ internal static class Builder {
             CopyTree(d,Path.Combine(to,Path.GetFileName(d)));
         }
     }
+    static bool AlbumReady(string directory) {
+        foreach (string row in Lines("BigBand.lock")) {
+            string[] item=row.Split('|');
+            string path=Path.Combine(directory,item[1]);
+            if(!File.Exists(path) || Digest(path)!=item[0])return false;
+        }
+        return true;
+    }
+    internal static void EnsureAlbum(string pc) {
+        string music=Path.Combine(pc,"Music"),album=Path.Combine(music,"Big Band");
+        if(AlbumReady(album))return;
+        if(Running())throw new IOException("Close Naious before installing music.");
+        Directory.CreateDirectory(music);
+        string id=Guid.NewGuid().ToString("N");
+        string next=Path.Combine(music,"install-"+id),previous=Path.Combine(music,"previous-"+id);
+        try {
+            using(var zip=Resource("BigBand.zip"))Unpack(zip,next,false);
+            if(!AlbumReady(next))throw new InvalidDataException("Big Band verification failed.");
+            if(Directory.Exists(album))Directory.Move(album,previous);
+            try { Directory.Move(next,album); }
+            catch {
+                if(Directory.Exists(previous)&&!Directory.Exists(album))Directory.Move(previous,album);
+                throw;
+            }
+        } finally {
+            if(Directory.Exists(next))Directory.Delete(next,true);
+        }
+    }
     static void Install(string work) {
         if (Running()) throw new IOException("Close Naious before rebuilding.");
         string next=Path.Combine(work,"PC"), old=Path.Combine(Home,"previous-"+Guid.NewGuid().ToString("N"));
@@ -157,10 +185,7 @@ internal static class Builder {
         }
         foreach (string name in new[]{"Replays","Music"})
             CopyTree(Path.Combine(PC,name),Path.Combine(next,name));
-        string album=Path.Combine(Root,@"Music\Big Band");
-        if (!Directory.Exists(album)) album=Path.Combine(Root,@"PC\Music\Big Band");
-        if (File.Exists(Path.Combine(album,"album.txt")))
-            CopyTree(album,Path.Combine(next,@"Music\Big Band"));
+        EnsureAlbum(next);
         File.WriteAllLines(Path.Combine(next,"install.txt"),
             new[]{Revision}.Concat(Required.Select(s=>Digest(Path.Combine(next,s)))));
         if (Directory.Exists(PC)) Directory.Move(PC,old);

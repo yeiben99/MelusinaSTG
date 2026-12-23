@@ -45,6 +45,7 @@ sealed partial class Launcher : Form {
             if(n>=0)language=n;
         }
         ready=Builder.Ready();
+        if(ready && !Builder.Running())Builder.EnsureAlbum(Builder.PC);
         localTools=Builder.HasTools();
         for(int i=0;i<2;i++){
             int id=i;

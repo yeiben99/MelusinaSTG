@@ -7,6 +7,7 @@ import struct
 import zipfile
 
 from package import archive, src, stage, stamp
+from soundtrack import validate
 
 output = src/'build/release'
 launcher = src/'launcher'
@@ -48,6 +49,10 @@ def main():
     source=(stage/'source.zip').read_bytes()
     app=exe.read_bytes()
     check('yeiben99'.encode('utf-16le') in app,'Missing Windows author metadata')
+    album=(stage/'BigBand.zip').read_bytes()
+    tracklist=validate(album)
+    check(album in app and tracklist in app,'Big Band is missing or out of date')
+    print('Verified 21 embedded Big Band tracks')
     check(source in app,'The executable has a different source package')
     check(hashlib.sha256(source).hexdigest().upper().encode() in app,'Mismatched revision')
     for path in [launcher/'Naious.png',launcher/'Melusina.png',launcher/'tools.lock',src/'disks.txt']:
