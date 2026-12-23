@@ -6,7 +6,7 @@ Play EXACT’s 1990 Sharp X68000 shooter with its original 4:3 picture, or add a
 
 **[Download the Windows launcher](https://github.com/yeiben99/MelusinaSTG/releases/latest/download/MelusinaSTG-Windows-x64.zip)** · [Releases and checksums](https://github.com/yeiben99/MelusinaSTG/releases) · [Controls](#controls) · [Build from source](#build-from-source)
 
-![The Aster with live terrain, stage progress and points to the next life](docs/stage-radar.png)
+![Crimson Talon fires a blue laser in Big Cave, with the Boss Monitor and HUD Out EX visible](docs/crimson-talon.png)
 
 ## Getting started
 
@@ -55,6 +55,8 @@ Boss Rush starts you with all four weapons at level 1 and Flank. The first four 
 Both challenges use Normal difficulty and disable assists, cheats, rewind and speed changes. Pause still lets you adjust the CRT image, fullscreen and V-sync. Quitting a run early discards it.
 
 ## Display, HUD and radar
+
+![The Aster with live terrain, stage progress and points to the next life](docs/stage-radar.png)
 
 Open **Pause → Visual** during a normal game. Hold **X** on an Xbox controller or **Shift** on the keyboard to preview the frozen scene while adjusting the picture.
 
