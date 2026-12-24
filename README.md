@@ -4,6 +4,12 @@
 
 Play EXACT’s 1990 Sharp X68000 shooter with its original 4:3 picture, or add a live stage map, equipment displays and practice tools. Two new challenges put all seven bosses on a stopwatch and the entire campaign on a single credit.
 
+<p align="center">
+  <a href="https://quiverlauncher.com/apps/naious-melusinastg">
+    <img src="https://quiverlauncher.com/badges/available-on-quiver.png" alt="Available on Quiver Launcher" height="56" />
+  </a>
+</p>
+
 **[Download the Windows launcher](https://github.com/yeiben99/MelusinaSTG/releases/latest/download/MelusinaSTG-Windows-x64.zip)** · [Releases and checksums](https://github.com/yeiben99/MelusinaSTG/releases) · [Controls](#controls) · [Build from source](#build-from-source)
 
 ![Crimson Talon fires a blue laser in Big Cave, with the Boss Monitor and HUD Out EX visible](docs/crimson-talon.png)
